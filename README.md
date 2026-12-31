@@ -61,6 +61,22 @@ Run it in its own job.
 For stronger supply-chain security,
 pin the action to a full commit SHA.
 
+## Read the Results
+
+Each run adds a summary to the workflow run page in the **Actions** tab.
+
+When every link works, the summary shows 0 errors and the run passes:
+
+![Example summary table with all links passing: 25 links in total, 21 successful, 4 excluded, and 0 errors](./images/summary_all_good.png)
+
+When a link is broken, the run fails.
+The summary lists each broken link with its file, line, and reason:
+
+![Example summary table with errors: 24 links in total, 18 successful, 4 excluded, and 2 errors, followed by the two broken links in CHANGELOG.md](./images/summary.png)
+
+The example with errors was run before the first release,
+so two links in the changelog did not exist yet.
+
 ## Use Your Own Configuration
 
 To use different settings, add `.github/lychee.toml` to your repository.
@@ -86,12 +102,6 @@ These are the responses "403 Forbidden" and "429 Too Many Requests".
 To report them as errors, remove `403` and `429` from `accept`
 in your repository's `.github/lychee.toml`.
 
-## Example Output Table
-
-The action outputs a summary table like the following.
-
-![Example Summary Table](./images/summary.png)
-
 ## See Also
 
 - [Lychee link checker](https://lychee.cli.rs/)
@@ -115,4 +125,5 @@ The action outputs a summary table like the following.
 
 ## PUP Pack
 
-[Professional Upkeep of Projects (PUP) tools](https://github.com/pup-pack)
+This GitHub Action is part of the
+[Professional Upkeep of Projects (PUP) tools](https://github.com/pup-pack).
