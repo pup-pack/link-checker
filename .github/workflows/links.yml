@@ -1,0 +1,84 @@
+# ============================================================
+# .github/workflows/links.yml (CUSTOM)
+# ============================================================
+# Updated: 2026-12-30
+
+# WHY: Automated link checking.
+# WHY: Test this action by running it in its own repository.
+# OBS: Behavior is configured in .github/lychee.toml in this repository.
+# OBS: Runs on pull requests, monthly on schedule, when called by another
+#      workflow, or when started manually.
+#
+# REQ: Adding CUSTOM to the filename line above protects this file
+#      from being overwritten during pupdates
+#      (https://github.com/pup-pack/pup-up).
+#
+# ============================================================
+# === ACTIONS TAB NAME FOR THIS WORKFLOW ===
+# ============================================================
+
+name: Check Links
+
+# ============================================================
+# === TRIGGER ON ===
+# ============================================================
+
+on:
+  pull_request: # WHY: Validates PR links before merge.
+  schedule:
+    - cron: "0 6 1 * *" # WHY: Runs monthly on the 1st.
+  workflow_call: # WHY: Allow this workflow to be called by other workflows if needed.
+  workflow_dispatch: # WHY: Manual trigger - always available.
+
+# ============================================================
+# === PERMISSIONS/CONCURRENCY/ENVIRONMENT ===
+# ============================================================
+
+permissions:
+  # WHY: Establish least-privilege defaults.
+  # Jobs explicitly request additional permissions as needed.
+  contents: read
+
+concurrency:
+  # WHY: Prevent multiple simultaneous link checks on the same ref.
+  group: links-${{ github.ref || github.run_id }}
+  cancel-in-progress: true
+
+# ============================================================
+# === JOBS ===
+# ============================================================
+
+jobs:
+
+  # ============================================================
+  # === JOB: LYCHEE LINK CHECKS ===
+  # ============================================================
+
+  lychee:
+    name: lychee link checks
+    runs-on: ubuntu-latest # WHY: Stable runner for lychee-action + bash steps.
+    timeout-minutes: 10 # WHY: Prevent hanging jobs.
+
+    steps:
+
+      # ============================================================
+      # === STEPS: ASSEMBLE ===
+      # ============================================================
+
+      - name: A1) Checkout repository code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false # WHY: Subsequent steps do not need Git credentials.
+        # WHY: Required to run the action from this repository.
+
+      # ============================================================
+      # === STEPS: LINK CHECKS ===
+      # ============================================================
+
+      # WHY: Run the version of the action in this repository.
+      # REQ: Keep ".github/" in the comment on the uses line.
+      #      gha-tools stops with an error on ./ but skips lines that mention .github/
+      # OBS: GitHub recommends $/ instead of ./ for actions in the same repository.
+      #      Use ./ because actionlint does not accept $/ yet.
+      - name: B1) Run PUP Link Checker
+        uses: ./ # zizmor: ignore[self-repository] See .github/ note above.

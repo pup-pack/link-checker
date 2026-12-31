@@ -1,0 +1,46 @@
+# ============================================================
+# CITATION.cff (How to cite this project)
+# ============================================================
+# REQ: Professional open projects SHOULD include this file.
+# USAGE: See https://citation-file-format.github.io/ for details.
+# check with:
+# uvx cffconvert --validate
+
+cff-version: "1.2.0"
+message: "If using this project, please cite it as described in CITATION.cff."
+type: software
+
+title: "link-checker"
+version: "0.1.0"
+date-released: "2026-12-30"
+
+authors:
+  - family-names: Case
+    given-names: Denise M.
+    orcid: "https://orcid.org/0000-0001-6165-7389"
+    affiliation: "Northwest Missouri State University, School of Computer Science and Information Systems, Maryville, MO, USA"
+
+repository-code: "https://github.com/pup-pack/link-checker"
+url: "https://github.com/pup-pack/link-checker"
+
+license: MIT
+
+abstract: >
+  PUP Link Checker is a GitHub Action that checks links in Markdown, HTML,
+  and YAML files. It combines the Lychee GitHub Action with an opinionated,
+  maintained configuration, and uses a repository's own Lychee configuration
+  when one is provided.
+  PUP Link Checker is part of PUP Pack (Professional Upkeep of Projects).
+
+keywords:
+  - link-checker
+  - link-checking
+  - broken-links
+  - lychee
+  - github-actions
+  - composite-action
+  - ci-cd
+  - documentation
+  - repository-maintenance
+  - developer-tools
+  - pup-pack

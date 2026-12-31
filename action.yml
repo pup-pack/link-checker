@@ -1,0 +1,72 @@
+# ============================================================
+# https://github.com/pup-pack/link-checker/blob/main/action.yml
+# ============================================================
+# WHY: Automated lychee link checking with opinionated defaults.
+# OBS: Uses .github/lychee.toml in the calling repository when present.
+#      Otherwise, uses .github/lychee.toml from this repository.
+
+# ============================================================
+# === ACTION ===
+# ============================================================
+
+name: PUP Link Checker # REQ: Must be unique in GitHub Marketplace.
+description: "Opinionated link checking using Lychee Link Checker"
+
+branding: # WHY: Icon and color shown in GitHub Marketplace.
+  icon: link
+  color: blue
+
+# ============================================================
+# === RUNS ===
+# ============================================================
+
+runs:
+  using: "composite"
+
+  steps:
+    # ============================================================
+    # === STEPS: ASSEMBLE ===
+    # ============================================================
+
+    - name: A1) Checkout repository code
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        persist-credentials: false # WHY: Subsequent steps do not need Git credentials.
+      # WHY: Required so all subsequent steps can access repo files.
+
+    - name: A2) Supply default Lychee configuration
+      id: config
+      shell: bash
+      env:
+        PUP_ACTION_PATH: ${{ github.action_path }}
+      run: |
+        set -euo pipefail
+
+        if [[ ! -e .github/lychee.toml && ! -L .github/lychee.toml ]]; then
+          mkdir -p .github
+          cp "$PUP_ACTION_PATH/.github/lychee.toml" .github/lychee.toml
+          echo "generated=true" >> "$GITHUB_OUTPUT"
+        fi
+
+    # ============================================================
+    # === STEPS: LINK CHECKS ===
+    # ============================================================
+
+    - name: B1) Run Lychee link checker
+      uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
+      with:
+        args: >
+          --config .github/lychee.toml
+          './**/*.md'
+          './**/*.html'
+          './**/*.yml'
+          './**/*.yaml'
+
+    # ============================================================
+    # === STEPS: CLEANUP ===
+    # ============================================================
+
+    - name: C1) Remove generated configuration
+      if: ${{ always() && steps.config.outputs.generated == 'true' }}
+      shell: bash
+      run: rm -f .github/lychee.toml
