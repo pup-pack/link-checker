@@ -63,7 +63,7 @@ Recommended (may require extra tooling):
 
 ```shell
 uvx cffconvert --validate
-npx npx markdownlint-cli2 --fix
+npx markdownlint-cli2 --fix
 ```
 
 ### Task 3. Commit, push, tag

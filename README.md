@@ -1,5 +1,6 @@
 # PUP Link Checker
 
+[![Marketplace](https://img.shields.io/badge/Marketplace-PUP%20Link%20Checker-2088FF?logo=githubactions)](https://github.com/marketplace/actions/pup-link-checker)
 [![GitHub Action](https://img.shields.io/badge/GitHub-Action-2088FF?logo=githubactions)](./action.yml)
 [![Release](https://img.shields.io/github/v/release/pup-pack/link-checker?logo=github)](https://github.com/pup-pack/link-checker/releases)
 [![Repo](https://img.shields.io/badge/repo-GitHub-black?logo=github)](https://github.com/pup-pack/link-checker)
@@ -11,19 +12,36 @@ Part of the PUP Pack (Professional Upkeep of Projects).
 
 ## Purpose
 
-Professional projects should provide reliable links to supporting
-documentation, resources, and references.
+Project documentation helps readers find the information and resources
+they need to understand, use, and contribute to a project.
+Links connect readers to instructions, examples, related projects,
+references, and other resources.
 
-Automated link checking can encounter transient network failures,
-rate limits, and websites that reject automated requests.
+Over time, files are renamed, pages move, and websites disappear.
+A link that worked when it was added may stop working even when
+nothing in the project has changed.
 
-PUP Link Checker combines the Lychee GitHub Action with an opinionated,
-maintained configuration developed through practical repository upkeep.
+Rather than checking each link manually,
+a **link checker** attempts to
+reach each destination and reports links it could not verify.
+Running link checks automatically through GitHub Actions helps
+maintainers identify problems.
 
-- Check links in Markdown, HTML, and YAML files.
-- Reduce false failures with retries, timeouts, and exclusions.
-- Use shared defaults without maintaining a configuration in every repository.
-- Preserve repository-specific Lychee configurations when provided.
+Yet, not every failed check indicates a broken link.
+Websites may be temporarily unavailable, slow to respond,
+or configured to block automated requests.
+
+The **PUP Link Checker** combines the
+**Lychee GitHub Action** with an
+opinionated, maintained configuration
+developed through practical repository upkeep.
+
+The PUP Link Checker:
+
+- Checks links in Markdown, HTML, and YAML files.
+- Reduces false failures with retries, timeouts, and exclusions.
+- Uses shared defaults without maintaining a configuration in every repository.
+- Preserves repository-specific Lychee configurations when provided.
 
 ## Check Links in a Repository
 
@@ -63,9 +81,11 @@ pin the action to a full commit SHA.
 
 ## Read the Results
 
-Each run adds a summary to the workflow run page in the **Actions** tab.
+Each run adds a **summary** table to the
+workflow run page in the **Actions** tab.
 
-When every link works, the summary shows 0 errors and the run passes:
+When every link works,
+the summary shows 0 errors and the run passes:
 
 ![Example summary table with all links passing: 25 links in total, 21 successful, 4 excluded, and 0 errors](./images/summary_all_good.png)
 
@@ -75,12 +95,13 @@ The summary lists each broken link with its file, line, and reason:
 ![Example summary table with errors: 24 links in total, 18 successful, 4 excluded, and 2 errors, followed by the two broken links in CHANGELOG.md](./images/summary.png)
 
 The example with errors was run before the first release,
-so two links in the changelog did not exist yet.
+so two links in the changelog did not yet exist.
 
 ## Use Your Own Configuration
 
 To use different settings, add `.github/lychee.toml` to your repository.
-It replaces the default configuration; the two are not combined.
+Your file will replace the default configuration;
+the two are not combined.
 
 Start from the
 [default configuration](https://github.com/pup-pack/link-checker/blob/main/.github/lychee.toml),
@@ -89,23 +110,29 @@ and see the
 
 ## Limitations
 
-Some websites block automated tools,
-even when their pages work in a browser.
-When a site refuses the check,
-the link checker cannot tell whether the link works.
+Some websites block automated tools from checking a link.
+Their pages may work in a browser,
+but if the site refuses automated checks,
+the tool cannot determine if the link works (or not).
 
-By default, these links pass, so that working links are not reported as broken.
-This means a broken link on one of these sites may be missed.
-Check important links by hand.
+By default, our configuration passes blocked links
+rather than reporting them broken.
+This means a broken link may not be flagged;
+please check important links by hand.
 
-These are the responses "403 Forbidden" and "429 Too Many Requests".
-To report them as errors, remove `403` and `429` from `accept`
+Our configuration accepts blocking responses
+including "403 Forbidden" and "429 Too Many Requests".
+To report them as errors instead, remove `403` and `429` from `accept`
 in your repository's `.github/lychee.toml`.
 
 ## See Also
 
 - [Lychee link checker](https://lychee.cli.rs/)
 - [lychee-action](https://github.com/lycheeverse/lychee-action)
+
+## Action
+
+[GitHub Action](https://github.com/marketplace/actions/pup-link-checker)
 
 ## Annotations
 
