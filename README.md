@@ -86,6 +86,12 @@ These are the responses "403 Forbidden" and "429 Too Many Requests".
 To report them as errors, remove `403` and `429` from `accept`
 in your repository's `.github/lychee.toml`.
 
+## Example Output Table
+
+The action outputs a summary table like the following.
+
+![Example Summary Table](./images/summary.png)
+
 ## See Also
 
 - [Lychee link checker](https://lychee.cli.rs/)
